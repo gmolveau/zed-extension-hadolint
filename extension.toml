@@ -1,0 +1,25 @@
+id = "hadolint"
+name = "Hadolint"
+description = "Dockerfile linting in Zed via hadolint, powered by the hadolint-lsp language server."
+version = "0.1.0"
+schema_version = 1
+authors = ["gregouz <gregoire@molveau.fr>"]
+repository = "https://github.com/gregouz/zed-hadolint"
+
+[language_servers.hadolint-lsp]
+name = "hadolint"
+languages = ["Dockerfile"]
+
+[language_servers.hadolint-lsp.language_ids]
+"Dockerfile" = "dockerfile"
+
+# The extension launches whatever binary resolves for `hadolint-lsp`, and users
+# may point `lsp.hadolint-lsp.binary.path` at an arbitrary absolute path. Zed
+# matches this `command` against the full resolved path, so a literal command
+# name would only ever authorise one location and would break those configs.
+# Zed special-cases `"*"` for the command and `"**"` for arguments (see
+# `process_exec_capability.rs`) as "match anything".
+[[capabilities]]
+kind = "process:exec"
+command = "*"
+args = ["**"]
